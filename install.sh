@@ -2,22 +2,20 @@
 # Builds the bridge, writes config, installs a LaunchAgent, and prepares the
 # extension folder for Kaset.
 #
-# Usage: ./install.sh <discord-application-id>
+# Usage: ./install.sh [discord-application-id]
+# Without an ID, it uses this project's own Discord application.
 set -euo pipefail
 
+DEFAULT_CLIENT_ID="1562264443239403571"
+
 ROOT="${0:A:h}"
-CLIENT_ID="${1:-}"
+CLIENT_ID="${1:-$DEFAULT_CLIENT_ID}"
 PORT="${KASET_DP_PORT:-47321}"
 LABEL="com.kaset.discord-presence"
 SUPPORT="$HOME/Library/Application Support/KasetDiscordPresence"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG="$HOME/Library/Logs/KasetDiscordPresence.log"
 
-if [[ -z "$CLIENT_ID" ]]; then
-  echo "Usage: ./install.sh <discord-application-id>"
-  echo "Create one at https://discord.com/developers/applications (name it e.g. \"Kaset\")."
-  exit 1
-fi
 if [[ ! "$CLIENT_ID" =~ '^[0-9]{17,20}$' ]]; then
   echo "That doesn't look like a Discord application ID (17-20 digits)."
   exit 1

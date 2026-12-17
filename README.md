@@ -30,16 +30,18 @@ carry a random token generated at install time.
    ```
 
    and click **Install** in the dialog that appears. If it says they're already installed, you're set.
-2. Create a Discord application at <https://discord.com/developers/applications>.
-   Its **name** is what shows after "Listening to" (e.g. `Kaset` or `YouTube Music`).
-   Copy its **Application ID**.
-   
-  3.  ```
-      ./install.sh <application-id>
-      ```
-4. Kaset → Settings (⌘,) → Extensions → **+** → choose the `extension` folder → restart Kaset.
+2. In the downloaded folder, run:
+
+   ```
+   ./install.sh
+   ```
+3. Kaset → Settings (⌘,) → Extensions → **+** → choose the `extension` folder → restart Kaset.
 
 Discord must have *Settings → Activity Privacy → Share your detected activities* enabled.
+
+To use your own Discord application instead (its **name** is what shows after "Listening to"),
+create one at <https://discord.com/developers/applications>, copy its **Application ID**, and run
+`./install.sh <application-id>`.
 
 ## Configure
 
@@ -63,7 +65,7 @@ If you re-run `install.sh`, the token is preserved, so you don't need to re-add 
 
 - Log: `~/Library/Logs/KasetDiscordPresence.log`
 - Health: `curl 127.0.0.1:47321/health`
-- `Invalid Client ID` in the log → wrong application ID passed to `install.sh`.
+- `Invalid Client ID` in the log → wrong application ID passed to `install.sh`; run it again with no ID to use the default.
 
 ## Uninstall
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kaset Discord Presence",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shows what you're playing in Kaset as Discord Rich Presence.",
   "background": {
     "scripts": ["config.js", "background.js"],
